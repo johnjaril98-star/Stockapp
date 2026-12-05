@@ -13,12 +13,12 @@ jobs:
           sudo apt update
           sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
           pip3 install --upgrade Cython==0.29.33 https://github.com/kivy/buildozer/archive/master.zip
+      
       - name: Build APK
         run: |
           yes | buildozer android debug || true
-          /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/home/runner/.buildozer/android/platform/android-sdk "build-tools;38.0.0rc1" || true
+          SDK=/home/runner/.buildozer/android/platform/android-sdk
+          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" || true
+          mkdir -p $SDK/build-tools/38.0.0rc1
+          cp -r $SDK/build-tools/34.0.0/* $SDK/build-tools/38.0.0rc1/ || true
           yes | buildozer android debug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: bin/*.apk
