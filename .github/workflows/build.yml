@@ -16,7 +16,9 @@ jobs:
           curl -L -o cmd.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
           python3 -m zipfile -e cmd.zip /tmp/cmd
           mv /tmp/cmd/cmdline-tools $SDK/cmdline-tools/latest
+        
           mkdir -p $SDK/tools
+          chmod +x $SDK/cmdline-tools/latest/bin/sdkmanager
           ln -sf $SDK/cmdline-tools/latest/bin $SDK/tools/bin
           yes | $SDK/cmdline-tools/latest/bin/sdkmanager --licenses
           $SDK/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
