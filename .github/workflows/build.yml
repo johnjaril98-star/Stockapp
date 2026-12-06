@@ -10,6 +10,16 @@ jobs:
           sudo apt update
           sudo apt install -y python3-pip openjdk-17-jdk unzip libffi-dev libssl-dev git
           pip3 install --user --upgrade buildozer Cython==0.29.33
+      - name: Pre-create build-tools 38.0.0rc1
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $SDK/build-tools/38.0.0rc1
+          cd /tmp
+          curl -L -o bt.zip https://dl.google.com/android/repository/build-tools_r34-linux.zip
+          python3 -m zipfile -e bt.zip /tmp/bt
+          cp -r /tmp/bt/android-14/* $SDK/build-tools/38.0.0rc1/
+          chmod +x $SDK/build-tools/38.0.0rc1/aidl
+          ls $SDK/build-tools/38.0.0rc1/
       - name: Build APK
         run: |
           export PATH=$PATH:~/.local/bin
