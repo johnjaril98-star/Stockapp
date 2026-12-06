@@ -7,20 +7,13 @@ jobs:
       image: kivy/buildozer:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fake build-tools 38.0.0rc1
+            - name: Fake build-tools 38.0.0rc1
         run: |
           SDK=/github/home/.buildozer/android/platform/android-sdk
           mkdir -p $SDK/build-tools/38.0.0rc1
           cd /tmp
-          wget -q https://dl.google.com/android/repository/build-tools_r34-linux.zip -O bt.zip
-          unzip -q -o bt.zip -d /tmp/bt
+          curl -L -o bt.zip https://dl.google.com/android/repository/build-tools_r34-linux.zip
+          python3 -m zipfile -e bt.zip /tmp/bt
           cp -r /tmp/bt/android-14/* $SDK/build-tools/38.0.0rc1/
           chmod +x $SDK/build-tools/38.0.0rc1/aidl
           ls $SDK/build-tools/38.0.0rc1/
-      - name: Build APK
-        run: |
-          yes | buildozer android debug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: bin/*.apk
