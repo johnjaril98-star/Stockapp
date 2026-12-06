@@ -19,3 +19,6 @@ android.archs = arm64-v8a
 android.accept_sdk_license = True
 [buildozer]
 log_level = 2
+p4a.fork = kivy
+p4a.branch = v2024.01.21
+p4a.commit = 
