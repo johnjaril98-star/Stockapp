@@ -23,7 +23,11 @@ jobs:
         
           mkdir -p $SDK/tools
           chmod +x $SDK/cmdline-tools/latest/bin/sdkmanager
-          ln -sf $SDK/cmdline-tools/latest/bin $SDK/tools/bin
+                    mkdir -p $SDK/tools
+          cp -r $SDK/cmdline-tools/latest/bin $SDK/tools/bin
+          cp -r $SDK/cmdline-tools/latest/lib $SDK/tools/lib
+
+          
           yes | $SDK/cmdline-tools/latest/bin/sdkmanager --licenses
           $SDK/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
           mkdir -p $SDK/build-tools/38.0.0rc1
