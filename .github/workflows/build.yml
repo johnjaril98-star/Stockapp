@@ -8,7 +8,11 @@ jobs:
       - name: Install deps + SDK
         run: |
           sudo apt update
+ 
           sudo apt install -y python3-pip openjdk-17-jdk unzip git
+
+          sudo update-alternatives --set java /usr/lib/jvm/java-17-openjdk-amd64/bin/java
+          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           pip3 install --user --upgrade buildozer Cython==0.29.33
           SDK=$HOME/.buildozer/android/platform/android-sdk
           mkdir -p $SDK/cmdline-tools
